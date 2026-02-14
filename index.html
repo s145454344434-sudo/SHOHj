@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amir Temur - Kirish</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Rasmlar 1 sekunddan almashishi uchun maxsus CSS */
+        .img-cycle {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; filter: blur(6px) brightness(0.3); opacity: 0;
+            animation: cycleAnim 4s infinite linear;
+        }
+        /* Har bir rasm 1 sekunddan chiqadi */
+        .img-1 { animation-delay: 0s; }
+        .img-2 { animation-delay: 1s; }
+        .img-3 { animation-delay: 2s; }
+        .img-4 { animation-delay: 3s; }
+
+        @keyframes cycleAnim {
+            0%, 25% { opacity: 1; }
+            26%, 100% { opacity: 0; }
+        }
+
+        /* Oltin rangli matn effekti */
+        .gold-gradient {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Boshida asosiy kontentni butunlay yashirib turish */
+        #main-content { display: none; }
+    </style>
+</head>
+<body class="bg-black text-white font-serif overflow-hidden">
+
+    <!-- 1. LOADER (Faqat kutish paytida ko'rinadi) -->
+    <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center px-6">
+        <!-- Orqa fondagi rasmlar (Aniq ishlaydigan Unsplash silkalar) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://turi-uzbekistana.ru/images/news/20181219011803.jpg" class="img-cycle img-1">
+            <img src="https://topstartour.com/wp-content/uploads/2019/09/%D0%9F%D1%83%D1%82%D0%B8-%D0%A2%D0%B0%D0%BC%D0%B5%D1%80%D0%BB%D0%B0%D0%BD%D0%B0-1200x750.jpeg" class="img-cycle img-2">
+            <img src="https://www.turkestantravel.com/wp-content/uploads/2020/05/Amir-Temur-01.jpg" class="img-cycle img-3">
+            <img src="https://uzbekistan.travel/storage/app/media/uploaded-files/amir.jpg" class="img-cycle img-4">
+        </div>
+        
+        <!-- Faqat bitta yozuv: Iltimos kuting -->
+        <div class="relative z-10 text-center">
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-black gold-gradient animate-pulse tracking-widest uppercase">
+                Iltimos kuting...
+            </h1>
+            <p class="text-yellow-100/50 mt-4 text-sm md:text-xl tracking-[5px]">Saltanat darvozalari ochilmoqda</p>
+        </div>
+    </div>
+
+    <!-- 2. ASOSIY SAHIFA (Loader yo'qolgandan keyin chiqadi) -->
+    <div id="main-content" class="min-h-screen w-full flex flex-col items-center justify-center bg-zinc-950 px-6 text-center">
+        <div class="max-w-3xl animate-[fadeIn_1s_ease-in]">
+            <!-- Asosiy matn -->
+            <h2 class="text-2xl sm:text-4xl md:text-6xl font-bold gold-gradient mb-12 leading-tight">
+                Amir Temur haqida ma'lumotni olish uchun pastdagi tugmani bosing
+            </h2>
+            
+            <!-- TUGMA (Bu tugma bosilsa amir.html ga o'tadi) -->
+            <a href="amir.html" class="inline-block relative group px-10 py-5 sm:px-16 sm:py-6 font-black text-xl md:text-2xl text-white uppercase overflow-hidden">
+                <span class="absolute inset-0 w-full h-full bg-yellow-700 rounded-xl transition-all duration-300 group-hover:bg-yellow-500 shadow-[0_0_30px_rgba(184,134,11,0.5)]"></span>
+                <span class="relative z-10">Ma'lumotlarni ochish</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // JavaScript orqali qat'iy nazorat qilamiz
+        window.addEventListener('load', () => {
+            // 5000 = 5 soniya kutish
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                const main = document.getElementById('main-content');
+
+                // Loader-ni o'chirib, Main-ni yoqamiz
+                loader.style.display = 'none';
+                main.style.display = 'flex';
+                
+                // Scroll-ni yoqish
+                document.body.style.overflow = 'auto';
+            }, 5000); 
+        });
+    </script>
+
+    <style>
+
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+
+
+
+
+
+
+</body>
+</html>
